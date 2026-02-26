@@ -9,5 +9,17 @@ public class Croix extends Formes{
         this.longueur = longueur;
         this.largueur = largueur;
     }
+    public double getLongueur() {
+        return longueur;
+    }
+    public void setLongueur(double longueur) {
+        this.longueur = longueur;
+    }
+    public double getLargueur() {
+        return largueur;
+    }
+    public void setLargueur(double largueur) {
+        this.largueur = largueur;
+    }
 
 }

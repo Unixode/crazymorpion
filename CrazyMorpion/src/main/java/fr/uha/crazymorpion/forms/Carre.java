@@ -1,0 +1,11 @@
+package fr.uha.crazymorpion.forms;
+
+public class Carre extends Formes{
+    private double cote;
+
+    public Carre(double cote, String couleur) {
+        super("Carré", couleur);
+        this.cote = cote;
+    }
+
+}

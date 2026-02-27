@@ -9,4 +9,17 @@ public class Triangle extends Formes {
         this.hauteur = hauteur;
         this.base = base;
     }
+
+    public double getHauteur() {
+        return hauteur;
+    }
+    public void setHauteur(double hauteur) {
+        this.hauteur = hauteur;
+    }
+    public double getBase() {
+        return base;
+    }
+    public void setBase(double base) {
+        this.base = base;
+    }
 }

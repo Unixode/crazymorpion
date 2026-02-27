@@ -9,6 +9,7 @@ public class Croix extends Formes{
         this.longueur = longueur;
         this.largueur = largueur;
     }
+
     public double getLongueur() {
         return longueur;
     }
@@ -20,6 +21,13 @@ public class Croix extends Formes{
     }
     public void setLargueur(double largueur) {
         this.largueur = largueur;
+    }
+
+    @Override
+    public void afficher(){
+        System.out.println("Forme : " + getNom() + " de couleur : " + getCouleur());
+        System.out.println("Longueur : " + longueur);
+        System.out.println("Largueur : " + largueur);
     }
 
 }

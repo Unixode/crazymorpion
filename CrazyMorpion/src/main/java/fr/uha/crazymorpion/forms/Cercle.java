@@ -13,4 +13,10 @@ public class Cercle extends Formes {
     public void setRayon(double rayon) {
         this.rayon = rayon;
     }
+
+    @Override
+    public void afficher() {
+        System.out.println("Forme : " + getNom() + " de couleur : " + getCouleur());
+        System.out.println("Rayon : " + getRayon());
+    }
 }

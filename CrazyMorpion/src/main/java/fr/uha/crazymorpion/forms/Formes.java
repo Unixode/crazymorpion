@@ -1,6 +1,6 @@
 package fr.uha.crazymorpion.forms;
 
-public class Formes {
+public abstract class Formes {
     private String nom;
     private String couleur;
 

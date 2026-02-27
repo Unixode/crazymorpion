@@ -22,4 +22,11 @@ public class Triangle extends Formes {
     public void setBase(double base) {
         this.base = base;
     }
+
+    @Override
+    public void afficher() {
+        System.out.println("Forme : " + getNom() + " de couleur : " + getCouleur());
+        System.out.println("hauteur de : " + hauteur);
+        System.out.println("Base : " + base);
+    }
 }

@@ -13,10 +13,19 @@ public class Carre extends Formes{
     public void setCote(double cote) {
         this.cote = cote;
     }
-
+    @Override
+    public double getAire(){
+        return cote*cote;
+    }
+    @Override
+    public double getPerimetre() {
+        return cote*4;
+    }
+    /*
     @Override
     public void afficher() {
         System.out.println("Forme : " + getNom() + " de couleur : " + getCouleur());
         System.out.println("Cote : " + cote);
     }
+    */
 }

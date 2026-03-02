@@ -13,6 +13,14 @@ public class Cercle extends Formes {
     public void setRayon(double rayon) {
         this.rayon = rayon;
     }
+    @Override
+    public double getPerimetre() {
+        return rayon*2*Math.PI;
+    }
+    @Override
+    public double getAire(){
+        return rayon*rayon*Math.PI;
+    }
 
     @Override
     public void afficher() {

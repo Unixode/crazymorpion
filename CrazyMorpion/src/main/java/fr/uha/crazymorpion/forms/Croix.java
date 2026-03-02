@@ -24,6 +24,16 @@ public class Croix extends Formes{
     }
 
     @Override
+    public double getAire() {
+        return largueur * longueur;
+    }
+
+    @Override
+    public double getPerimetre() {
+        return (longueur + largueur)*2;
+    }
+
+    @Override
     public void afficher(){
         System.out.println("Forme : " + getNom() + " de couleur : " + getCouleur());
         System.out.println("Longueur : " + longueur);

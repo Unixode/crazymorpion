@@ -21,7 +21,12 @@ public abstract class Formes {
         this.couleur = couleur;
     }
 
+    public abstract double getAire();
+    public abstract double getPerimetre();
+
     public void afficher() {
         System.out.println("Forme " + nom + " de couleur " + couleur);
+        System.out.println("Aire : " + getAire());
+        System.out.println("Périmètre : " + getPerimetre());
     }
 }

@@ -24,7 +24,7 @@ public class Triangle extends Formes {
     }
     @Override
     public double getAire() {
-        return ((Math.sqrt(3))*(base*base))/2;
+        return ((Math.sqrt(3))*(base*base))/4;
     }
     @Override
     public double getPerimetre() {

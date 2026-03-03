@@ -7,16 +7,19 @@ public class Cercle extends Formes {
         super("Cercle",  couleur);
         this.rayon = rayon;
     }
+
     public double getRayon() {
         return rayon;
     }
     public void setRayon(double rayon) {
         this.rayon = rayon;
     }
+
     @Override
     public double getPerimetre() {
         return rayon*2*Math.PI;
     }
+
     @Override
     public double getAire(){
         return rayon*rayon*Math.PI;

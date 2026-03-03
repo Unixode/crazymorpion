@@ -7,16 +7,19 @@ public class Carre extends Formes{
         super("Carré", couleur);
         this.cote = cote;
     }
+
     public double getCote() {
         return cote;
     }
     public void setCote(double cote) {
         this.cote = cote;
     }
+
     @Override
     public double getAire(){
         return cote*cote;
     }
+
     @Override
     public double getPerimetre() {
         return cote*4;

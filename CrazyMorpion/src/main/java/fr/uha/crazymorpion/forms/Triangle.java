@@ -24,18 +24,17 @@ public class Triangle extends Formes {
     }
     @Override
     public double getAire() {
-        return (base*hauteur)/2;
+        return ((Math.sqrt(3))*(base*base))/2;
     }
     @Override
     public double getPerimetre() {
         return base*3;
     }
-    /*
     @Override
     public void afficher() {
-        System.out.println("Forme : " + getNom() + " de couleur : " + getCouleur());
+        super.afficher();
         System.out.println("hauteur de : " + hauteur);
         System.out.println("Base : " + base);
     }
-     */
+
 }

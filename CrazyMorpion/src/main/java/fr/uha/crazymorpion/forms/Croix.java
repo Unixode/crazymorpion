@@ -35,7 +35,7 @@ public class Croix extends Formes{
 
     @Override
     public void afficher(){
-        System.out.println("Forme : " + getNom() + " de couleur : " + getCouleur());
+        super.afficher();
         System.out.println("Longueur : " + longueur);
         System.out.println("Largueur : " + largueur);
     }

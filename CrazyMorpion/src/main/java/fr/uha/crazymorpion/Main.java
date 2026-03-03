@@ -13,7 +13,7 @@ public class Main {
         carre.afficher();
         System.out.println(" ");
 
-        Triangle triangle = new Triangle(4, 4, "Bleu");
+        Formes triangle = new Triangle(4, 4, "Bleu");
         triangle.afficher();
         System.out.println(" ");
 

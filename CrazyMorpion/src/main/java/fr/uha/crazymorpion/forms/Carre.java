@@ -21,11 +21,11 @@ public class Carre extends Formes{
     public double getPerimetre() {
         return cote*4;
     }
-    /*
+
     @Override
     public void afficher() {
-        System.out.println("Forme : " + getNom() + " de couleur : " + getCouleur());
+        super.afficher();
         System.out.println("Cote : " + cote);
     }
-    */
+
 }

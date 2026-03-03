@@ -24,7 +24,7 @@ public class Cercle extends Formes {
 
     @Override
     public void afficher() {
-        System.out.println("Forme : " + getNom() + " de couleur : " + getCouleur());
+        super.afficher();
         System.out.println("Rayon : " + getRayon());
     }
 }

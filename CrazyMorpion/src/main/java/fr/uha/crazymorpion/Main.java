@@ -1,29 +1,17 @@
 package fr.uha.crazymorpion;
 
-import fr.uha.crazymorpion.forms.Carre;
-import fr.uha.crazymorpion.forms.Cercle;
-import fr.uha.crazymorpion.forms.Croix;
-import fr.uha.crazymorpion.forms.Triangle;
-import fr.uha.crazymorpion.forms.Formes;
+import fr.uha.crazymorpion.forms.*;
 
 public class Main {
     public static void main(String[] args) {
 
-        Carre carre = new Carre(2, "Vert");
-        carre.afficher();
-        System.out.println(" ");
+        Grille grille = new Grille();
 
-        Formes triangle = new Triangle(4, 4, "Bleu");
-        triangle.afficher();
-        System.out.println(" ");
+        grille.ajouterForm(new Carre(4, "Rouge"));
+        grille.ajouterForm(new Cercle(12.6, "Vert"));
+        grille.ajouterForm(new Triangle(45, "Violet"));
+        grille.ajouterForm(new Rectangle(34.78, 28.9, "Rose"));
 
-        Formes cercle = new Cercle(2, "Jaune");
-        cercle.setCouleur("Rose");
-        cercle.afficher();
-        System.out.println(" ");
-
-        Formes croix = new Croix(5, 2, "Violet");
-        croix.afficher();
-        System.out.println(" ");
+        grille.aff();
     }
 }

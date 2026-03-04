@@ -1,6 +1,6 @@
 package fr.uha.crazymorpion.forms;
 
-public class Cercle extends Formes {
+public class Cercle extends Form {
     private double rayon;
 
     public Cercle(double rayon, String couleur) {

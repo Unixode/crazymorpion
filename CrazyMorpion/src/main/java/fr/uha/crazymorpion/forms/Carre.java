@@ -1,6 +1,6 @@
 package fr.uha.crazymorpion.forms;
 
-public class Carre extends Formes{
+public class Carre extends Form {
     private double cote;
 
     public Carre(double cote, String couleur) {

@@ -1,10 +1,10 @@
 package fr.uha.crazymorpion.forms;
 
-public abstract class Formes {
+public abstract class Form {
     private String nom;
     private String couleur;
 
-    public Formes(String nom,String couleur) {
+    public Form(String nom, String couleur) {
         this.nom = nom;
         this.couleur = couleur;
     }

@@ -1,11 +1,11 @@
 package fr.uha.crazymorpion.forms;
 
-public class Croix extends Formes{
+public class Rectangle extends Form {
     private double longueur;
     private double largueur;
 
-    public Croix(double longueur, double largueur, String couleur) {
-        super("Croix", couleur);
+    public Rectangle(double longueur, double largueur, String couleur) {
+        super("Rectangle", couleur);
         this.longueur = longueur;
         this.largueur = largueur;
     }

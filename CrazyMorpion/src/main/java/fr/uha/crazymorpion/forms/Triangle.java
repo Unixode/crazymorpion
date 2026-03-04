@@ -1,9 +1,9 @@
 package fr.uha.crazymorpion.forms;
 
-public class Triangle extends Formes {
+public class Triangle extends Form {
     private double base;
 
-    public Triangle(double hauteur, double base, String couleur) {
+    public Triangle(double base, String couleur) {
         super("Triangle",  couleur);
         this.base = base;
     }

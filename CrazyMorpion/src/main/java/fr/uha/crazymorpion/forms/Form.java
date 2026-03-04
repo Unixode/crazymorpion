@@ -1,10 +1,10 @@
 package fr.uha.crazymorpion.forms;
 
-public abstract class Formes {
+public abstract class Form {
     private String nom;
     private String couleur;
 
-    public Formes(String nom,String couleur) {
+    public Form(String nom, String couleur) {
         this.nom = nom;
         this.couleur = couleur;
     }
@@ -21,7 +21,12 @@ public abstract class Formes {
         this.couleur = couleur;
     }
 
+    public abstract double getAire();
+    public abstract double getPerimetre();
+
     public void afficher() {
         System.out.println("Forme " + nom + " de couleur " + couleur);
+        System.out.println("Aire : " + getAire());
+        System.out.println("Périmètre : " + getPerimetre());
     }
 }

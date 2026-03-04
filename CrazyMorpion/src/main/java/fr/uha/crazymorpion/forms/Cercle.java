@@ -1,12 +1,13 @@
 package fr.uha.crazymorpion.forms;
 
-public class Cercle extends Formes {
+public class Cercle extends Form {
     private double rayon;
 
     public Cercle(double rayon, String couleur) {
         super("Cercle",  couleur);
         this.rayon = rayon;
     }
+
     public double getRayon() {
         return rayon;
     }
@@ -15,8 +16,18 @@ public class Cercle extends Formes {
     }
 
     @Override
+    public double getPerimetre() {
+        return rayon*2*Math.PI;
+    }
+
+    @Override
+    public double getAire(){
+        return rayon*rayon*Math.PI;
+    }
+
+    @Override
     public void afficher() {
-        System.out.println("Forme : " + getNom() + " de couleur : " + getCouleur());
+        super.afficher();
         System.out.println("Rayon : " + getRayon());
     }
 }

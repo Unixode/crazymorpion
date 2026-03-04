@@ -1,21 +1,13 @@
 package fr.uha.crazymorpion.forms;
 
-public class Triangle extends Formes {
-    private double hauteur;
+public class Triangle extends Form {
     private double base;
 
-    public Triangle(double hauteur, double base, String couleur) {
+    public Triangle(double base, String couleur) {
         super("Triangle",  couleur);
-        this.hauteur = hauteur;
         this.base = base;
     }
 
-    public double getHauteur() {
-        return hauteur;
-    }
-    public void setHauteur(double hauteur) {
-        this.hauteur = hauteur;
-    }
     public double getBase() {
         return base;
     }
@@ -24,9 +16,19 @@ public class Triangle extends Formes {
     }
 
     @Override
+    public double getAire() {
+        return ((Math.sqrt(3))*(base*base))/4;
+    }
+
+    @Override
+    public double getPerimetre() {
+        return base*3;
+    }
+
+    @Override
     public void afficher() {
-        System.out.println("Forme : " + getNom() + " de couleur : " + getCouleur());
-        System.out.println("hauteur de : " + hauteur);
+        super.afficher();
         System.out.println("Base : " + base);
     }
+
 }

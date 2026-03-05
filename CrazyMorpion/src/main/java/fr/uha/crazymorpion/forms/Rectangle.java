@@ -2,12 +2,12 @@ package fr.uha.crazymorpion.forms;
 
 public class Rectangle extends Form {
     private double longueur;
-    private double largueur;
+    private double largeur;
 
-    public Rectangle(double longueur, double largueur, String couleur) {
+    public Rectangle(double longueur, double largeur, String couleur) {
         super("Rectangle", couleur);
         this.longueur = longueur;
-        this.largueur = largueur;
+        this.largeur = largeur;
     }
 
     public double getLongueur() {
@@ -16,28 +16,28 @@ public class Rectangle extends Form {
     public void setLongueur(double longueur) {
         this.longueur = longueur;
     }
-    public double getLargueur() {
-        return largueur;
+    public double getLargeur() {
+        return largeur;
     }
-    public void setLargueur(double largueur) {
-        this.largueur = largueur;
+    public void setLargueur(double largeur) {
+        this.largeur = largeur;
     }
 
     @Override
     public double getAire() {
-        return largueur * longueur;
+        return largeur * longueur;
     }
 
     @Override
     public double getPerimetre() {
-        return (longueur + largueur)*2;
+        return (longueur + largeur)*2;
     }
 
     @Override
     public void afficher(){
         super.afficher();
         System.out.println("Longueur : " + longueur);
-        System.out.println("Largueur : " + largueur);
+        System.out.println("Largeur : " + largeur);
     }
 
 }

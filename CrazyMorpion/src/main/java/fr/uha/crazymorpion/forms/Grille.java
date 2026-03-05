@@ -29,6 +29,10 @@ public class Grille {
         return total;
     }
 
+    public boolean estVide(){
+        return this.formes.isEmpty();
+    }
+
     public void aff() {
         for (Form f : formes) {
             System.out.println("Forme : " + f.getNom());

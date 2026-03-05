@@ -1,6 +1,10 @@
 package fr.uha.crazymorpion;
 
-import fr.uha.crazymorpion.forms.*;
+import fr.uha.crazymorpion.forms.Carre;
+import fr.uha.crazymorpion.forms.Grille;
+import fr.uha.crazymorpion.forms.Cercle;
+import fr.uha.crazymorpion.forms.Triangle;
+import fr.uha.crazymorpion.forms.Rectangle;
 
 public class Main {
     public static void main(String[] args) {

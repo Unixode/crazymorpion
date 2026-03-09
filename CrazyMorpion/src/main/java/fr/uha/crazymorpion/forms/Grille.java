@@ -35,10 +35,7 @@ public class Grille {
 
     public void aff() {
         for (Form f : formes) {
-            System.out.println("Forme : " + f.getNom());
-            System.out.println("Couleur : " + f.getCouleur());
-            System.out.println("Aire : " + f.getAire());
-            System.out.println("Périmètre : " + f.getPerimetre() + "\n");
+            f.afficher();
         }
         System.out.println("Aire total : " + aireTotal());
         System.out.println("Périmètre total : " + perimetreTotal());

@@ -8,6 +8,11 @@ import static org.junit.jupiter.api.Assertions.*;
 public class GrilleTest {
 
     @Test
+    public void given_GrilleComposePlusieursForme_WhenAfficher_ThenRetourneAffichageDesFormes() {
+
+    }
+
+    @Test
     public void given_GrilleComposeUneForme_WhenCalculeAireTotal_ThenRetourneAireTotal(){
         Grille grille = new Grille();
         grille.ajouterForm(new Carre(4,"Vert"));

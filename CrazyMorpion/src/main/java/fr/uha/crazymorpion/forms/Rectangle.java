@@ -16,7 +16,7 @@ public class Rectangle extends Form {
     public void setLongueur(double longueur) {
         this.longueur = longueur;
     }
-    public double getLargueur() {
+    public double getLargeur() {
         return largeur;
     }
     public void setLargueur(double largeur) {

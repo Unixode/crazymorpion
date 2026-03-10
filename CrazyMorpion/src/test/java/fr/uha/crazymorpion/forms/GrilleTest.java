@@ -1,15 +1,38 @@
 package fr.uha.crazymorpion.forms;
 
 
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+
+import java.io.ByteArrayOutputStream;
+import java.io.PrintStream;
 
 import static org.junit.jupiter.api.Assertions.*;
 
 public class GrilleTest {
+    //objet qui sera utilisé pour récupérer le flux
+    private final ByteArrayOutputStream outContent = new ByteArrayOutputStream();
+
+    //on redirige le system.out pour connecter outContent avec le flux de sortie
+    @BeforeEach
+    public void setUpStreams() {
+        System.setOut(new PrintStream(outContent));
+    }
+
+    //libère le flux de sortie
+    @AfterEach
+    public void restoreStreams() {
+        System.setOut(System.out);
+    }
 
     @Test
     public void given_GrilleComposePlusieursForme_WhenAfficher_ThenRetourneAffichageDesFormes() {
+        Grille grille = new Grille();
+        grille.ajouterForm(new Carre(4, "Vert"));
 
+        grille.aff();
+        assertEquals("Forme Carré de couleur Vert\nAire : 16.0\nPérimètre : 16.0\nCote : 4.0\nAire total : 16.0\nPérimètre total : 16.0\n", outContent.toString().replace("\r\n", "\n"));
     }
 
     @Test

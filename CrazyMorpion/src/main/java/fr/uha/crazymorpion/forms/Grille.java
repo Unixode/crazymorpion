@@ -4,16 +4,26 @@ import java.util.ArrayList;
 
 public class Grille {
     private ArrayList<Form> formes;
+    private int taille;
 
-    public Grille() {
+    public Grille(int taille) {
+        this.taille = taille;
         this.formes = new ArrayList<>();
+    }
+
+    public int getTaille() {
+        return taille;
+    }
+
+    public ArrayList<Form> getFormes() {
+        return formes;
     }
 
     public void ajouterForm(Form form) {
         this.formes.add(form);
     }
 
-    public double aireTotal(){
+    public double getAireTotal(){
         double total = 0;
         for(Form f : formes){
             total += f.getAire();
@@ -21,7 +31,7 @@ public class Grille {
         return total;
     }
 
-    public double perimetreTotal(){
+    public double getPerimetreTotal(){
         double total = 0;
         for(Form f : formes){
             total += f.getPerimetre();
@@ -37,7 +47,8 @@ public class Grille {
         for (Form f : formes) {
             f.afficher();
         }
-        System.out.println("Aire total : " + aireTotal());
-        System.out.println("Périmètre total : " + perimetreTotal());
+        System.out.println("Aire total : " + getAireTotal());
+        System.out.println("Périmètre total : " + getPerimetreTotal());
+        System.out.println("Grille : " + taille + "*" + taille);
     }
 }

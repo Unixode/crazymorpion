@@ -9,7 +9,7 @@ import fr.uha.crazymorpion.forms.Rectangle;
 public class Main {
     public static void main(String[] args) {
 
-        Grille grille = new Grille();
+        Grille grille = new Grille(10);
 
         grille.ajouterForm(new Carre(4, "Rouge"));
         grille.ajouterForm(new Cercle(12.6, "Vert"));

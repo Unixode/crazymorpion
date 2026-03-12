@@ -41,7 +41,7 @@ public class GrilleTest {
         grille.ajouterForm(new Carre(4,"Vert"));
 
         double aireCarreTotal = 4*4;
-        double aireTotal = grille.aireTotal();
+        double aireTotal = grille.getAireTotal();
 
         assertEquals(aireCarreTotal, aireTotal);
     }
@@ -53,7 +53,7 @@ public class GrilleTest {
         grille.ajouterForm(new Rectangle(6.5, 4.62,"Rose"));
 
         double aireGrilleTotal = ((6.5*4.62) + (4*4));
-        double aireTotal = grille.aireTotal();
+        double aireTotal = grille.getAireTotal();
 
         assertEquals(aireGrilleTotal, aireTotal);
     }
@@ -64,7 +64,7 @@ public class GrilleTest {
         grille.ajouterForm(new Cercle(4,"Vert"));
 
         double perimetreGrilleTotal = 4*2*Math.PI;
-        double perimetreTotal = grille.perimetreTotal();
+        double perimetreTotal = grille.getPerimetreTotal();
 
         assertEquals(perimetreGrilleTotal, perimetreTotal, 0.01);
     }
@@ -76,7 +76,7 @@ public class GrilleTest {
         grille.ajouterForm(new Triangle(6.5,"Rose"));
 
         double perimetreGrilleTotal = (4*2*Math.PI) + (6.5*3);
-        double perimetreTotal = grille.perimetreTotal();
+        double perimetreTotal = grille.getPerimetreTotal();
 
         assertEquals(perimetreGrilleTotal, perimetreTotal, 0.01);
     }
@@ -104,7 +104,7 @@ public class GrilleTest {
     public void given_GrilleVide_WhenCalculePerimetreTotal_ThenRetourneZero(){
         Grille grille = new Grille(10);
 
-        double perimetreGrilleTotal = grille.perimetreTotal();
+        double perimetreGrilleTotal = grille.getPerimetreTotal();
 
         assertEquals(0, perimetreGrilleTotal);
     }
@@ -113,7 +113,7 @@ public class GrilleTest {
     public void given_GrilleVide_WhenCalculeAireTotal_ThenRetourneZero(){
         Grille grille = new Grille(10);
 
-        double aireGrilleTotal = grille.aireTotal();
+        double aireGrilleTotal = grille.getAireTotal();
 
         assertEquals(0, aireGrilleTotal);
     }

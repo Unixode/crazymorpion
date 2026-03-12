@@ -2,6 +2,7 @@ package fr.uha.crazymorpion.service;
 
 import fr.uha.crazymorpion.dto.FormDto;
 import fr.uha.crazymorpion.dto.GrilleDto;
+import fr.uha.crazymorpion.dto.GrilleResponseDto;
 import fr.uha.crazymorpion.forms.Form;
 import fr.uha.crazymorpion.forms.Grille;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -29,13 +30,13 @@ public class GrilleService {
         return grilles.get(index);
     }
 
-    /*
-    public Grille getFormIntoGrille(int index){
-        if(index >= grilles.size() ||  index < 0){
-            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "L'index n'existe pas : " + index);
+    public ArrayList<GrilleResponseDto> getAllGrilles(){
+        ArrayList<GrilleResponseDto> data = new ArrayList<>();
+        for (int i = 0; i < grilles.size(); i++) {
+            data.add(new GrilleResponseDto(grilles.get(i).getTaille(), i));
         }
-
-    }*/
+        return data;
+    }
 
     public Grille createGrille(GrilleDto data){
         int taille = data.getTaille();

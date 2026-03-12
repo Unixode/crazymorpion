@@ -2,6 +2,7 @@ package fr.uha.crazymorpion.controllers;
 
 import fr.uha.crazymorpion.dto.FormDto;
 import fr.uha.crazymorpion.dto.GrilleDto;
+import fr.uha.crazymorpion.dto.GrilleResponseDto;
 import fr.uha.crazymorpion.forms.Grille;
 import fr.uha.crazymorpion.service.GrilleService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -16,8 +17,8 @@ public class GrilleController {
     private GrilleService grilleService;
 
     @GetMapping
-    public ArrayList<Grille> getGrilles() {
-        return grilleService.getGrilles();
+    public ArrayList<GrilleResponseDto> getAllGrilles() {
+        return grilleService.getAllGrilles();
     }
 
     @GetMapping(value = "/{index}")

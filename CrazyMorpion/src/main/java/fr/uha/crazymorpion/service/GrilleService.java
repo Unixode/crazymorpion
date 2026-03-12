@@ -6,11 +6,10 @@ import fr.uha.crazymorpion.dto.GrilleResponseDto;
 import fr.uha.crazymorpion.forms.Form;
 import fr.uha.crazymorpion.forms.Grille;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
-import org.springframework.web.server.ResponseStatusException;
 
 import java.util.ArrayList;
+import java.util.NoSuchElementException;
 
 @Service
 public class GrilleService {
@@ -25,7 +24,7 @@ public class GrilleService {
 
     public Grille getGrilleIndex(int index){
         if(index >= grilles.size() ||  index < 0){
-            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "L'index n'existe pas : " + index);
+            throw new NoSuchElementException("La grille recherché n'existe pas");
         }
         return grilles.get(index);
     }
@@ -46,7 +45,7 @@ public class GrilleService {
             grilles.add(grille);
             return grille;
         }
-        throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "La taille saisie pour la grille n'est pas prise en compte : " + taille);
+        throw new IllegalArgumentException("La taille que vous avez sélectionné n'est pas disponible");
     }
 
     public Grille addFormGrille(int indexGrille, FormDto data){
@@ -58,7 +57,7 @@ public class GrilleService {
 
     public Grille deleteGrille(int index){
         if(index >= grilles.size() ||  index < 0){
-            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Le index n'existe pas : " + index);
+            throw new NoSuchElementException("La grille que vous souhaitez supprimer n'existe pas");
         }
         return grilles.remove(index);
     }

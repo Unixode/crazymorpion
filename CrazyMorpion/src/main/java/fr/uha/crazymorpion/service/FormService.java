@@ -7,6 +7,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
 
 import java.util.ArrayList;
+import java.util.NoSuchElementException;
 
 @Service
 public class FormService {
@@ -19,7 +20,7 @@ public class FormService {
     public Form getFormIndex(int index) {
         if (index < 0 || index >= forms.size()) {
             System.out.println("L'index est invalide");
-            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "L'index est invalide : " + index);
+            throw new NoSuchElementException("L'index est invalide : " + index);
         }
         return forms.get(index);
     }
@@ -46,14 +47,14 @@ public class FormService {
         else if (type.equals("Carré")) {
             return new Carre(data.getCote(), couleur);
         }
-        throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Le type est invalide : " + type);
+        throw new IllegalArgumentException("Le type n'est pas valide : " + type );
 
     }
 
     public Form deleteForm(int index){
         if(index < 0 || index >= forms.size()){
             System.out.println("L'index est invalide");
-            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "L'index est invalide : " + index);
+            throw new NoSuchElementException("L'index est invalide : " + index);
         }
         return forms.remove(index);
     }

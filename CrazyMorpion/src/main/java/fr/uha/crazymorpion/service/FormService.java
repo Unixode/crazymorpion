@@ -2,9 +2,7 @@ package fr.uha.crazymorpion.service;
 
 import fr.uha.crazymorpion.dto.FormDto;
 import fr.uha.crazymorpion.forms.*;
-import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
-import org.springframework.web.server.ResponseStatusException;
 
 import java.util.ArrayList;
 import java.util.NoSuchElementException;
@@ -35,19 +33,13 @@ public class FormService {
         String type = data.getType();
         String couleur = data.getCouleur();
 
-        if (type.equals("Cercle")) {
-            return new Cercle(data.getRayon(), couleur);
-        }
-        else if (type.equals("Triangle")) {
-            return new Triangle(data.getBase(), couleur);
-        }
-        else if (type.equals("Rectangle")) {
-            return new Rectangle(data.getLongueur(), data.getLargeur(), couleur);
-        }
-        else if (type.equals("Carré")) {
-            return new Carre(data.getCote(), couleur);
-        }
-        throw new IllegalArgumentException("Le type n'est pas valide : " + type );
+        return switch (type) {
+            case "Cercle" -> new Cercle(data.getRayon(), couleur);
+            case "Triangle" -> new Triangle(data.getBase(), couleur);
+            case "Rectangle" -> new Rectangle(data.getLongueur(), data.getLargeur(), couleur);
+            case "Carré" -> new Carre(data.getCote(), couleur);
+            default -> throw new IllegalArgumentException("Le type n'est pas valide : " + type);
+        };
 
     }
 

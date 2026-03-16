@@ -12,8 +12,12 @@ import java.util.ArrayList;
 @RestController
 @RequestMapping("/api/forms")
 public class FormController {
-    @Autowired
+
     private FormService formService;
+
+    public FormController(FormService formService) {
+        this.formService = formService;
+    }
 
     @GetMapping
     public ArrayList<Form> getAllForms() {

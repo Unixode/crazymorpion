@@ -2,9 +2,9 @@ package fr.uha.crazymorpion.dto;
 
 public class GrilleResponseDto {
     private int taille;
-    private int index;
+    private Long index;
 
-    public GrilleResponseDto(int taille, int index) {
+    public GrilleResponseDto(int taille, Long index) {
         this.taille = taille;
         this.index = index;
     }
@@ -16,10 +16,10 @@ public class GrilleResponseDto {
         this.taille = taille;
     }
 
-    public int getIndex() {
+    public Long getIndex() {
         return index;
     }
-    public void setIndex(int index) {
+    public void setIndex(Long index) {
         this.index = index;
     }
 }

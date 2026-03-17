@@ -3,63 +3,68 @@ package fr.uha.crazymorpion.service;
 import fr.uha.crazymorpion.dto.FormDto;
 import fr.uha.crazymorpion.dto.GrilleDto;
 import fr.uha.crazymorpion.dto.GrilleResponseDto;
-import fr.uha.crazymorpion.forms.Form;
-import fr.uha.crazymorpion.forms.Grille;
-import org.springframework.beans.factory.annotation.Autowired;
+import fr.uha.crazymorpion.entity.FormEntity;
+import fr.uha.crazymorpion.entity.GrilleEntity;
+import fr.uha.crazymorpion.repository.GrilleRepository;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
+import java.util.List;
 import java.util.NoSuchElementException;
 
 @Service
 public class GrilleService {
-    private ArrayList<Grille> grilles = new ArrayList<>();
+    private GrilleRepository grilleRepository;
 
-    @Autowired
     private FormService formService;
 
-    public ArrayList<Grille> getGrilles() {
-        return grilles;
+    public GrilleService(FormService formService,  GrilleRepository grilleRepository) {
+        this.formService = formService;
+        this.grilleRepository = grilleRepository;
     }
 
-    public Grille getGrilleIndex(int index){
-        if(index >= grilles.size() ||  index < 0){
-            throw new NoSuchElementException("La grille recherché n'existe pas");
-        }
-        return grilles.get(index);
+    public List<GrilleEntity> getGrilles() {
+        return grilleRepository.findAll();
     }
 
-    public ArrayList<GrilleResponseDto> getAllGrilles(){
+    public GrilleEntity getGrilleById(Long id){
+        return grilleRepository.findById(id)
+                .orElseThrow(()->new NoSuchElementException("La grille n'existe pas"));
+    }
+
+    public List<GrilleResponseDto> getAllGrilles(){
         ArrayList<GrilleResponseDto> data = new ArrayList<>();
-        for (int i = 0; i < grilles.size(); i++) {
-            data.add(new GrilleResponseDto(grilles.get(i).getTaille(), i));
+        List<GrilleEntity> grilles = grilleRepository.findAll();
+        for (GrilleEntity grille : grilles) {
+            data.add(new GrilleResponseDto(grille.getTaille(), grille.getId()));
         }
         return data;
     }
 
-    public Grille createGrille(GrilleDto data){
+    public GrilleEntity createGrille(GrilleDto data){
         int taille = data.getTaille();
+        GrilleEntity grilleEntity = new GrilleEntity();
+        grilleEntity.setTaille(taille);
 
         if(taille == 10 || taille == 20){
-            Grille grille = new Grille(taille);
-            grilles.add(grille);
-            return grille;
+            grilleRepository.save(grilleEntity);
+            return grilleEntity;
         }
         throw new IllegalArgumentException("La taille que vous avez sélectionné n'est pas disponible");
     }
 
-    public Grille addFormGrille(int indexGrille, FormDto data){
-        Grille grille = getGrilleIndex(indexGrille);
-        Form form = formService.createForm(data);
-        grille.ajouterForm(form);
-        return grille;
+    public GrilleEntity addFormGrille(Long id, FormDto data){
+        GrilleEntity grilleEntity = getGrilleById(id);
+        FormEntity formEntity = formService.createForm(data);
+        grilleEntity.getFormes().add(formEntity);
+        grilleRepository.save(grilleEntity);
+        return grilleEntity;
     }
 
-    public Grille deleteGrille(int index){
-        if(index >= grilles.size() ||  index < 0){
-            throw new NoSuchElementException("La grille que vous souhaitez supprimer n'existe pas");
-        }
-        return grilles.remove(index);
+    public GrilleEntity deleteGrille(Long id){
+        GrilleEntity grilleEntity = getGrilleById(id);
+        grilleRepository.delete(grilleEntity);
+        return grilleEntity;
     }
 
 }

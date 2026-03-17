@@ -3,6 +3,8 @@ package fr.uha.crazymorpion.forms;
 public abstract class Form {
     private String nom;
     private String couleur;
+    private int ligne;
+    private int colonne;
 
     public Form(String nom, String couleur) {
         this.nom = nom;
@@ -19,6 +21,18 @@ public abstract class Form {
     }
     public void setCouleur(String couleur) {
         this.couleur = couleur;
+    }
+    public int getLigne() {
+        return ligne;
+    }
+    public void setLigne(int ligne) {
+        this.ligne = ligne;
+    }
+    public int getColonne() {
+        return colonne;
+    }
+    public void setColonne(int colonne) {
+        this.colonne = colonne;
     }
 
     public abstract double getAire();

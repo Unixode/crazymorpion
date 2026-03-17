@@ -1,53 +1,62 @@
 package fr.uha.crazymorpion.service;
 
 import fr.uha.crazymorpion.dto.FormDto;
-import fr.uha.crazymorpion.forms.*;
+import fr.uha.crazymorpion.entity.FormEntity;
+import fr.uha.crazymorpion.repository.FormRepository;
 import org.springframework.stereotype.Service;
 
-import java.util.ArrayList;
+import java.util.List;
 import java.util.NoSuchElementException;
 
 @Service
 public class FormService {
-    private ArrayList<Form> forms =  new ArrayList<>();
+    private final FormRepository formRepository;
 
-    public ArrayList<Form> getAllForms() {
-        return forms;
+    public FormService(FormRepository formRepository) {
+        this.formRepository = formRepository;
     }
 
-    public Form getFormIndex(int index) {
-        if (index < 0 || index >= forms.size()) {
-            System.out.println("L'index est invalide");
-            throw new NoSuchElementException("L'index est invalide : " + index);
-        }
-        return forms.get(index);
+    public List<FormEntity> getAllForms() {
+        return formRepository.findAll();
     }
 
-    public Form addForm(FormDto data) {
-        Form form = createForm(data);
-        forms.add(form);
-        return form;
+    public FormEntity getFormById(long id) {
+        return formRepository.findById(id)
+                .orElseThrow(() -> new NoSuchElementException("La forme n'existe pas : " + id));
     }
 
-    public Form createForm(FormDto data) {
+    public FormEntity addForm(FormDto data) {
+        FormEntity formEntity = createForm(data);
+        formRepository.save(formEntity);
+        return formEntity;
+    }
+
+    public FormEntity createForm(FormDto data) {
         String type = data.getType();
         String couleur = data.getCouleur();
+        FormEntity formEntity = new FormEntity();
+        formEntity.setNom(type);
+        formEntity.setCouleur(couleur);
+        formEntity.setLigne(data.getLigne());
+        formEntity.setColonne(data.getColonne());
 
-        return switch (type) {
-            case "Cercle" -> new Cercle(data.getRayon(), couleur);
-            case "Triangle" -> new Triangle(data.getBase(), couleur);
-            case "Rectangle" -> new Rectangle(data.getLongueur(), data.getLargeur(), couleur);
-            case "Carré" -> new Carre(data.getCote(), couleur);
+        switch (type) {
+            case "Cercle" -> formEntity.setRayon(data.getRayon());
+            case "Triangle" -> formEntity.setBase(data.getBase());
+            case "Rectangle" -> {
+                formEntity.setLongueur(data.getLongueur());
+                formEntity.setLargeur(data.getLargeur());
+            }
+            case "Carré" -> formEntity.setCote(data.getCote());
             default -> throw new IllegalArgumentException("Le type n'est pas valide : " + type);
         };
+        return formEntity;
 
     }
 
-    public Form deleteForm(int index){
-        if(index < 0 || index >= forms.size()){
-            System.out.println("L'index est invalide");
-            throw new NoSuchElementException("L'index est invalide : " + index);
-        }
-        return forms.remove(index);
+    public FormEntity deleteForm(long id){
+        FormEntity form = getFormById(id);
+        formRepository.deleteById(id);
+        return form;
     }
 }

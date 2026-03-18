@@ -1,13 +1,12 @@
 package fr.uha.crazymorpion.controllers;
 
 import fr.uha.crazymorpion.dto.FormDto;
-import fr.uha.crazymorpion.forms.*;
+import fr.uha.crazymorpion.entity.FormEntity;
 import fr.uha.crazymorpion.service.FormService;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
-import java.util.ArrayList;
+import java.util.List;
 
 @RestController
 @RequestMapping("/api/forms")
@@ -20,22 +19,22 @@ public class FormController {
     }
 
     @GetMapping
-    public ArrayList<Form> getAllForms() {
+    public List<FormEntity> getAllForms() {
         return formService.getAllForms();
     }
 
-    @GetMapping(value = "/{index}")
-    public Form getFormIndex(@PathVariable int index){
-        return formService.getFormIndex(index);
+    @GetMapping(value = "/{id}")
+    public FormEntity getFormById(@PathVariable Long id){
+        return formService.getFormById(id);
     }
 
     @PostMapping
-    public Form addForm(@RequestBody FormDto data) {
+    public FormEntity addForm(@RequestBody FormDto data) {
         return formService.addForm(data);
     }
 
-    @DeleteMapping(value = "/{index}")
-    public ResponseEntity<Form> deleteForm(@PathVariable int index){
-        return ResponseEntity.ok(formService.deleteForm(index));
+    @DeleteMapping(value = "/{id}")
+    public ResponseEntity<FormEntity> deleteForm(@PathVariable Long id){
+        return ResponseEntity.ok(formService.deleteForm(id));
     }
 }

@@ -8,6 +8,8 @@ public class FormDto {
     private Double cote;
     private Double longueur;
     private Double largeur;
+    private int ligne;
+    private int colonne;
 
     public String getType() {
         return type;
@@ -63,5 +65,18 @@ public class FormDto {
 
     public void setLargeur(double largeur) {
         this.largeur = largeur;
+    }
+
+    public int getLigne() {
+        return ligne;
+    }
+    public void setLigne(int ligne){
+        this.ligne = ligne;
+    }
+    public int getColonne() {
+        return colonne;
+    }
+    public void setColonne(int colonne) {
+        this.colonne = colonne;
     }
 }

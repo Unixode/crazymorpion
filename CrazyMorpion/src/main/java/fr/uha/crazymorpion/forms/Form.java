@@ -35,6 +35,8 @@ public abstract class Form {
         this.colonne = colonne;
     }
 
+    public abstract void deplacer(int ligne, int colonne);
+
     public abstract double getAire();
     public abstract double getPerimetre();
 

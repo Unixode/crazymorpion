@@ -34,6 +34,12 @@ public class Rectangle extends Form {
     }
 
     @Override
+    public void deplacer(int ligne, int colonne) {
+        this.setLigne(ligne);
+        this.setColonne(colonne);
+    }
+
+    @Override
     public void afficher(){
         super.afficher();
         System.out.println("Longueur : " + longueur);

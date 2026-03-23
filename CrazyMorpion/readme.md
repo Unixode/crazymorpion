@@ -8,11 +8,11 @@
 | id       | Long   | Clé primaire auto-incrémentée   |
 | nom      | String | Type de forme (Cercle, Carré..) |
 | couleur  | String | Couleur de la forme             |
-| rayon    | Double | Rayon (Cercle uniquement)       |
-| cote     | Double | Côté (Carré uniquement)         |
-| base     | Double | Base (Triangle uniquement)      |
-| longueur | Double | Longueur (Rectangle uniquement) |
-| largeur  | Double | Largeur (Rectangle uniquement)  |
+| rayon    | Double | Rayon                           |
+| cote     | Double | Côté                            |
+| base     | Double | Base                            |
+| longueur | Double | Longueur                        |
+| largeur  | Double | Largeur                         |
 | ligne    | int    | Position ligne sur la grille    |
 | colonne  | int    | Position colonne sur la grille  |
 
@@ -22,7 +22,7 @@
 | id      | Long | Clé primaire auto-incrémentée  |
 | taille  | int  | Taille de la grille (10 ou 20) |
 
-### Table `grille_entity_formes` (jointure)
+### Table `grille_entity_formes` 
 | Colonne          | Type | Description          |
 |------------------|------|----------------------|
 | grille_entity_id | Long | Référence la grille  |
@@ -96,6 +96,8 @@ Et pour tester dans le terminal : `curl http://ipserveurapi:8080/api/forms` devr
 Pour changer le port de l'api, modifier cette ligne dans application.properties :
 `server.port=8080` → remplacer 8080 par le port souhaité
 Puis recompiler et renvoyer le JAR sur le serveur.
+
+Si postgreSQL est ne tourne pas : `sudo systemctl start postgresql@17-main`
 
 Pour le fil rouge : 
 - Serveur BDD : 10.6.0.9

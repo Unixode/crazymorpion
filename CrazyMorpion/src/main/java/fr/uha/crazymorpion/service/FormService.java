@@ -49,7 +49,7 @@ public class FormService {
             }
             case "Carré" -> formEntity.setCote(data.getCote());
             default -> throw new IllegalArgumentException("Le type n'est pas valide : " + type);
-        };
+        }
         return formEntity;
 
     }

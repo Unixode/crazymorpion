@@ -99,6 +99,11 @@ Puis recompiler et renvoyer le JAR sur le serveur.
 
 Si postgreSQL est ne tourne pas : `sudo systemctl start postgresql@17-main`
 
+Connection à la bdd en ssh : `sudo -u postgres psql -d crazymorpion -U theobiellmann`
+Voir toutes les tables : \dt
+
+Quitter : \q
+
 Pour le fil rouge : 
 - Serveur BDD : 10.6.0.9
 - Serveur API : 10.6.0.8

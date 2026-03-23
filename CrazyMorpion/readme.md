@@ -1,5 +1,3 @@
-# Crazy Morpion - Étape 8
-
 ## Schéma de la base de données
 
 ### Table `form_entity`

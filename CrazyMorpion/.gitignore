@@ -32,6 +32,8 @@ build/
 ### VS Code ###
 .vscode/
 
+.DS_Store
+CrazyMorpion/.DS_Store
 .../.DS_Store
 
 .DS_Store

@@ -1,7 +1,12 @@
 package fr.uha.crazymorpion.forms;
 
+import jakarta.persistence.Entity;
+
+@Entity
 public class Triangle extends Form {
     private double base;
+
+    public Triangle() {}
 
     public Triangle(double base, String couleur) {
         super("Triangle",  couleur);

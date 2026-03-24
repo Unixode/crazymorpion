@@ -1,7 +1,12 @@
 package fr.uha.crazymorpion.forms;
 
+import jakarta.persistence.Entity;
+
+@Entity
 public class Carre extends Form {
     private double cote;
+
+    public Carre() {}
 
     public Carre(double cote, String couleur) {
         super("Carré", couleur);

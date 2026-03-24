@@ -1,7 +1,12 @@
 package fr.uha.crazymorpion.forms;
 
+import jakarta.persistence.Entity;
+
+@Entity
 public class Cercle extends Form {
     private double rayon;
+
+    public Cercle() {}
 
     public Cercle(double rayon, String couleur) {
         super("Cercle",  couleur);

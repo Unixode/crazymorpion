@@ -1,8 +1,13 @@
 package fr.uha.crazymorpion.forms;
 
+import jakarta.persistence.Entity;
+
+@Entity
 public class Rectangle extends Form {
     private double longueur;
     private double largeur;
+
+    public Rectangle() {}
 
     public Rectangle(double longueur, double largeur, String couleur) {
         super("Rectangle", couleur);

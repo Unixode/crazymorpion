@@ -3,8 +3,12 @@ package fr.uha.crazymorpion.controllers;
 import fr.uha.crazymorpion.dto.FormDto;
 import fr.uha.crazymorpion.dto.GrilleDto;
 import fr.uha.crazymorpion.dto.GrilleResponseDto;
+import fr.uha.crazymorpion.dto.JoueurDto;
 import fr.uha.crazymorpion.forms.Grille;
+import fr.uha.crazymorpion.forms.Joueur;
+import fr.uha.crazymorpion.service.FormService;
 import fr.uha.crazymorpion.service.GrilleService;
+import fr.uha.crazymorpion.service.JoueurService;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -13,9 +17,11 @@ import java.util.List;
 @RequestMapping("/api/grilles")
 public class GrilleController {
     private final GrilleService grilleService;
+    private final JoueurService joueurService;
 
-    public GrilleController(GrilleService grilleService) {
+    public GrilleController(GrilleService grilleService,  JoueurService joueurService) {
         this.grilleService = grilleService;
+        this.joueurService = joueurService;
     }
 
     @GetMapping
@@ -36,6 +42,11 @@ public class GrilleController {
     @PostMapping(value = "/{id}/forme")
     public Grille addFormGrille(@RequestBody FormDto data, @PathVariable Long id){
         return grilleService.addFormGrille(id, data);
+    }
+
+    @PostMapping("/{id}/joueurs")
+    public Joueur createJoueur(@RequestBody JoueurDto data, @PathVariable Long id){
+        return joueurService.createJoueur(data, id);
     }
 
     @DeleteMapping(value = "/{id}")

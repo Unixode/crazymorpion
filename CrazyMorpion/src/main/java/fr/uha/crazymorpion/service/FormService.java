@@ -1,7 +1,7 @@
 package fr.uha.crazymorpion.service;
 
 import fr.uha.crazymorpion.dto.FormDto;
-import fr.uha.crazymorpion.entity.FormEntity;
+import fr.uha.crazymorpion.forms.*;
 import fr.uha.crazymorpion.repository.FormRepository;
 import org.springframework.stereotype.Service;
 
@@ -16,46 +16,40 @@ public class FormService {
         this.formRepository = formRepository;
     }
 
-    public List<FormEntity> getAllForms() {
+    public List<Form> getAllForms() {
         return formRepository.findAll();
     }
 
-    public FormEntity getFormById(long id) {
+    public Form getFormById(long id) {
         return formRepository.findById(id)
                 .orElseThrow(() -> new NoSuchElementException("La forme n'existe pas : " + id));
     }
 
-    public FormEntity addForm(FormDto data) {
-        FormEntity formEntity = createForm(data);
-        formRepository.save(formEntity);
-        return formEntity;
+    public Form addForm(FormDto data) {
+        Form form = createForm(data);
+        formRepository.save(form);
+        return form;
     }
 
-    public FormEntity createForm(FormDto data) {
+    public Form createForm(FormDto data) {
         String type = data.getType();
         String couleur = data.getCouleur();
-        FormEntity formEntity = new FormEntity();
-        formEntity.setNom(type);
-        formEntity.setCouleur(couleur);
-        formEntity.setLigne(data.getLigne());
-        formEntity.setColonne(data.getColonne());
 
-        switch (type) {
-            case "Cercle" -> formEntity.setRayon(data.getRayon());
-            case "Triangle" -> formEntity.setBase(data.getBase());
-            case "Rectangle" -> {
-                formEntity.setLongueur(data.getLongueur());
-                formEntity.setLargeur(data.getLargeur());
-            }
-            case "Carré" -> formEntity.setCote(data.getCote());
+        Form form = switch (type) {
+            case "Cercle" -> new Cercle(data.getRayon(),  couleur);
+            case "Triangle" -> new Triangle(data.getBase(),  couleur);
+            case "Rectangle" -> new Rectangle(data.getLongueur(), data.getLargeur(), couleur);
+            case "Carré" -> new Carre(data.getCote(), couleur);
             default -> throw new IllegalArgumentException("Le type n'est pas valide : " + type);
         };
-        return formEntity;
+        form.setLigne(data.getLigne());
+        form.setColonne(data.getColonne());
+        return form;
 
     }
 
-    public FormEntity deleteForm(long id){
-        FormEntity form = getFormById(id);
+    public Form deleteForm(long id){
+        Form form = getFormById(id);
         formRepository.deleteById(id);
         return form;
     }

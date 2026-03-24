@@ -3,7 +3,7 @@ package fr.uha.crazymorpion.controllers;
 import fr.uha.crazymorpion.dto.FormDto;
 import fr.uha.crazymorpion.dto.GrilleDto;
 import fr.uha.crazymorpion.dto.GrilleResponseDto;
-import fr.uha.crazymorpion.entity.GrilleEntity;
+import fr.uha.crazymorpion.forms.Grille;
 import fr.uha.crazymorpion.service.GrilleService;
 import org.springframework.web.bind.annotation.*;
 
@@ -24,22 +24,22 @@ public class GrilleController {
     }
 
     @GetMapping(value = "/{id}")
-    public GrilleEntity getGrilleIndex(@PathVariable Long id) {
+    public Grille getGrilleIndex(@PathVariable Long id) {
         return grilleService.getGrilleById(id);
     }
 
     @PostMapping
-    public GrilleEntity createGrille(@RequestBody GrilleDto data){
+    public Grille createGrille(@RequestBody GrilleDto data){
         return grilleService.createGrille(data);
     }
 
     @PostMapping(value = "/{id}/forme")
-    public GrilleEntity addFormGrille(@RequestBody FormDto data, @PathVariable Long id){
+    public Grille addFormGrille(@RequestBody FormDto data, @PathVariable Long id){
         return grilleService.addFormGrille(id, data);
     }
 
     @DeleteMapping(value = "/{id}")
-    public GrilleEntity deleteGrille(@PathVariable Long id){
+    public Grille deleteGrille(@PathVariable Long id){
         return grilleService.deleteGrille(id);
     }
 }

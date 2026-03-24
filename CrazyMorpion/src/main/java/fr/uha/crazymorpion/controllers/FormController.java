@@ -1,7 +1,7 @@
 package fr.uha.crazymorpion.controllers;
 
 import fr.uha.crazymorpion.dto.FormDto;
-import fr.uha.crazymorpion.entity.FormEntity;
+import fr.uha.crazymorpion.forms.Form;
 import fr.uha.crazymorpion.service.FormService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -19,22 +19,22 @@ public class FormController {
     }
 
     @GetMapping
-    public List<FormEntity> getAllForms() {
+    public List<Form> getAllForms() {
         return formService.getAllForms();
     }
 
     @GetMapping(value = "/{id}")
-    public FormEntity getFormById(@PathVariable Long id){
+    public Form getFormById(@PathVariable Long id){
         return formService.getFormById(id);
     }
 
     @PostMapping
-    public FormEntity addForm(@RequestBody FormDto data) {
+    public Form addForm(@RequestBody FormDto data) {
         return formService.addForm(data);
     }
 
     @DeleteMapping(value = "/{id}")
-    public ResponseEntity<FormEntity> deleteForm(@PathVariable Long id){
+    public ResponseEntity<Form> deleteForm(@PathVariable Long id){
         return ResponseEntity.ok(formService.deleteForm(id));
     }
 }

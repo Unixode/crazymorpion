@@ -1,21 +1,37 @@
 package fr.uha.crazymorpion.forms;
 
-import java.util.ArrayList;
+import jakarta.persistence.*;
 
+import java.util.ArrayList;
+import java.util.List;
+
+@Entity
 public class Grille {
-    private ArrayList<Form> formes;
+    @Id
+    @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "grille_seq")
+    @SequenceGenerator(name = "grille_seq", sequenceName = "grille_seq", allocationSize = 1)
+    private Long id;
     private int taille;
+
+    protected Grille() {}
 
     public Grille(int taille) {
         this.taille = taille;
-        this.formes = new ArrayList<>();
     }
 
     public int getTaille() {
         return taille;
     }
 
-    public ArrayList<Form> getFormes() {
+    public void setTaille(int taille) {
+        this.taille = taille;
+    }
+
+    public Long getId(){
+        return id;
+    }
+
+    public List<Form> getFormes() {
         return formes;
     }
 
@@ -51,4 +67,7 @@ public class Grille {
         System.out.println("Périmètre total : " + getPerimetreTotal());
         System.out.println("Grille : " + taille + "*" + taille);
     }
+
+    @OneToMany(cascade = CascadeType.ALL)
+    private List<Form> formes = new ArrayList<>();
 }

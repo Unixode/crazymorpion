@@ -1,10 +1,20 @@
 package fr.uha.crazymorpion.forms;
 
+import jakarta.persistence.*;
+
+@Entity
+@Inheritance(strategy = InheritanceType.TABLE_PER_CLASS)
 public abstract class Form {
+    @Id
+    @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "form_seq")
+    @SequenceGenerator(name = "form_seq", sequenceName = "form_seq", allocationSize = 1)
+    private Long id;
     private String nom;
     private String couleur;
     private int ligne;
     private int colonne;
+
+    protected Form() {}
 
     public Form(String nom, String couleur) {
         this.nom = nom;

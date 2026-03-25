@@ -34,3 +34,4 @@ build/
 
 .DS_Store
 CrazyMorpion/.DS_Store
+frontend/.env

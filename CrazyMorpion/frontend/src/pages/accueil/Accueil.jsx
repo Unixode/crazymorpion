@@ -2,6 +2,7 @@ import "./Accueil.css"
 import {useState} from "react";
 import { useNavigate } from "react-router-dom";
 import Swal from "sweetalert2";
+const API_URL = process.env.REACT_APP_API_URL
 
 function Accueil(){
 
@@ -9,7 +10,7 @@ function Accueil(){
         Nom:"",
         TypeForm: "",
         Couleur: "",
-        TailleGrille: ""
+        TailleGrille: Number
     })
     const [loading, setLoading] = useState(false);
     const navigate = useNavigate();
@@ -24,18 +25,19 @@ function Accueil(){
                 text: "Oops...un champs est manquant",
                 showCancelButton: true,
             })
+            console.log(formData)
             return;
         }
         setLoading(true);
         try{
-            const grilleResponse = await fetch("/api/grilles", {
+            const grilleResponse = await fetch(`${API_URL}/api/grilles`, {
                 method: "POST",
                 headers: {'content-type': 'application/json'},
                 body: JSON.stringify({taille: formData.TailleGrille})
             })
             const grille = await grilleResponse.json();
 
-            const createJoueur = await fetch(`/api/grilles/${grille.id}/joueurs`, {
+            const createJoueur = await fetch(`${API_URL}/api/grilles/${grille.id}/joueurs`, {
                 method: "POST",
                 headers: {'content-type': 'application/json'},
                 body: JSON.stringify({nom: formData.Nom, typeForm: formData.TypeForm, couleur: formData.Couleur}),
@@ -49,7 +51,7 @@ function Accueil(){
                     timer: 2000,
                 })
                 setTimeout(() => {
-                    navigate("/jeu");
+                    navigate("/jeu", { state : {grilleId: grille.id} });
                 }, 1500);
             }else {
                 Swal.fire({
@@ -93,7 +95,10 @@ function Accueil(){
 
                     <div className="form-group">
                         <label htmlFor="TypeForm">Sélecteur de forme</label>
-                        <select onChange={(e) => setFormData({...formData, TypeForm: e.target.value})}>
+                        <select
+                           value={formData.TypeForm}
+                            onChange={(e) => setFormData({...formData, TypeForm: e.target.value})}>
+                            <option value="">--Choisir une forme--</option>
                             <option value="Carré">Carré</option>
                             <option value="Rectangle">Rectangle</option>
                             <option value="Cercle">Cercle</option>
@@ -120,7 +125,7 @@ function Accueil(){
 
                     <div className="form-group">
                         <label htmlFor="TailleGrille">Dimension de l'arène</label>
-                        <select onChange={(e) => setFormData({...formData, TailleGrille: e.target.value})}>
+                        <select onChange={(e) => setFormData({...formData, TailleGrille: Number(e.target.value)})}>
                             <option value="">--Taille de la grille--</option>
                             <option value={10}>10x10</option>
                             <option value={20}>20x20</option>

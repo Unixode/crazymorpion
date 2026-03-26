@@ -6,7 +6,6 @@ import fr.uha.crazymorpion.dto.GrilleResponseDto;
 import fr.uha.crazymorpion.dto.JoueurDto;
 import fr.uha.crazymorpion.forms.Grille;
 import fr.uha.crazymorpion.forms.Joueur;
-import fr.uha.crazymorpion.service.FormService;
 import fr.uha.crazymorpion.service.GrilleService;
 import fr.uha.crazymorpion.service.JoueurService;
 import org.springframework.web.bind.annotation.*;
@@ -30,8 +29,13 @@ public class GrilleController {
     }
 
     @GetMapping(value = "/{id}")
-    public Grille getGrilleIndex(@PathVariable Long id) {
+    public GrilleResponseDto getGrilleIndex(@PathVariable Long id) {
         return grilleService.getGrilleById(id);
+    }
+
+    @GetMapping(value="/{id}/victoire")
+    public String checkVictoire(@PathVariable Long id) {
+        return grilleService.checkVictoire(id);
     }
 
     @PostMapping
@@ -40,7 +44,7 @@ public class GrilleController {
     }
 
     @PostMapping(value = "/{id}/forme")
-    public Grille addFormGrille(@RequestBody FormDto data, @PathVariable Long id){
+    public GrilleResponseDto addFormGrille(@RequestBody FormDto data, @PathVariable Long id){
         return grilleService.addFormGrille(id, data);
     }
 

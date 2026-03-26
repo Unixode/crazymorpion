@@ -70,4 +70,11 @@ public class Grille {
 
     @OneToMany(cascade = CascadeType.ALL)
     private List<Form> formes = new ArrayList<>();
+
+    @OneToMany(mappedBy = "grille", cascade = CascadeType.ALL)
+    private List<Joueur> joueurs = new ArrayList<>();
+
+    public List<Joueur> getJoueurs() {
+        return joueurs;
+    }
 }

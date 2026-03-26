@@ -1,9 +1,6 @@
 package fr.uha.crazymorpion.controllers;
 
-import fr.uha.crazymorpion.dto.FormDto;
-import fr.uha.crazymorpion.dto.GrilleDto;
-import fr.uha.crazymorpion.dto.GrilleResponseDto;
-import fr.uha.crazymorpion.dto.JoueurDto;
+import fr.uha.crazymorpion.dto.*;
 import fr.uha.crazymorpion.forms.Grille;
 import fr.uha.crazymorpion.forms.Joueur;
 import fr.uha.crazymorpion.service.GrilleService;
@@ -49,8 +46,9 @@ public class GrilleController {
     }
 
     @PostMapping("/{id}/joueurs")
-    public Joueur createJoueur(@RequestBody JoueurDto data, @PathVariable Long id){
-        return joueurService.createJoueur(data, id);
+    public JoueurResponseDto createJoueur(@RequestBody JoueurDto data, @PathVariable Long id){
+        Joueur joueur = joueurService.createJoueur(data, id);
+        return new JoueurResponseDto(joueur.getId(), joueur.getNom(), joueur.getCouleur(), joueur.getTypeForm());
     }
 
     @DeleteMapping(value = "/{id}")

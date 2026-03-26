@@ -51,7 +51,7 @@ function Accueil(){
                     timer: 2000,
                 })
                 setTimeout(() => {
-                    navigate("/jeu", { state : {grilleId: grille.id} });
+                    navigate("/lobby", { state : {grilleId: grille.id} });
                 }, 1500);
             }else {
                 Swal.fire({
@@ -137,7 +137,7 @@ function Accueil(){
                         className="create-button"
                         disabled={loading}
                     >
-                        {loading ?  "Lancement de la partie" : "Lancer la partie"}
+                        {loading ?  "Lancement de la partie" : "Creation de la partie"}
                     </button>
                 </form>
             </div>

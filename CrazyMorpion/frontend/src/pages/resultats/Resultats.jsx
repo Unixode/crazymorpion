@@ -10,10 +10,9 @@ function Results() {
         <>
             <h1>Résultat</h1>
             <div className="resultats">
-                <h1>Victoire de {joueurGagnant}</h1>
+                {joueurGagnant === "Egalité" ? <h1>Égalité...</h1> : <h1>Victoire de {joueurGagnant}</h1>}
                 <button className="start-game" onClick={() => navigate("/")}>Retour Menu</button>
             </div>
-
         </>
     )
 }

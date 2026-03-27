@@ -72,11 +72,11 @@ function Jeu(){
             const r = await fetch(`${API}/api/grilles/${grilleId}/victoire`)
             const resultat = await r.text();
             if(r.ok){
-                if (resultat){
+                if (resultat === "egalite"){
+                    navigate("/resultats", { state: { joueurGagnant: "Egalité" } });
+                }else if(resultat){
                     const gagnant = joueurs.find(j => j.couleur === resultat);
                     navigate("/resultats", { state: { joueurGagnant: gagnant.nom } })
-                }else{
-                    return
                 }
             }
         }catch(err){
@@ -103,6 +103,8 @@ function Jeu(){
         "noir": "#333333"
     }
 
+    const tailleCase = taille === 3 ? 100 : taille === 10 ? 50 : 30;
+
     return (
         <>
             <h1>CrazyMorpion</h1>
@@ -115,9 +117,10 @@ function Jeu(){
                             <div
                                 key={`${ligne}-${colonne}`}
                                 className="case"
+                                style={{width: `${tailleCase}px`, height: `${tailleCase}px`}}
                                 onClick={() => handleClick(ligne, colonne)}
                             >
-                                {forme ? <FormeDisplay type={forme.type} couleur={couleurCSS[forme.couleur]} /> : ""}
+                                {forme ? <FormeDisplay type={forme.type} couleur={couleurCSS[forme.couleur]} taille={tailleCase} /> : ""}
                             </div>
                         )
                     })

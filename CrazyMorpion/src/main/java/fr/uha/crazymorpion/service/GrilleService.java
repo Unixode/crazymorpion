@@ -93,6 +93,10 @@ public class GrilleService {
         for (Form f :  formes) {
             plateau[f.getLigne()][f.getColonne()] = f.getCouleur();
         }
+
+        if(formes.size() == taille * taille ){
+            return "egalite";
+        }
         //verif des lignes
         for(int ligne =0; ligne < taille; ligne++){
             for(int colonne=0; colonne <= taille-alignement; colonne++){

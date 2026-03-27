@@ -6,11 +6,13 @@ public class GrilleResponseDto {
     private int taille;
     private Long index;
     List<JoueurResponseDto> joueurs;
+    List<FormResponseDto> forms;
 
-    public GrilleResponseDto(int taille, Long index, List<JoueurResponseDto> joueurs) {
+    public GrilleResponseDto(int taille, Long index, List<JoueurResponseDto> joueurs,  List<FormResponseDto> forms) {
         this.taille = taille;
         this.index = index;
         this.joueurs = joueurs;
+        this.forms = forms;
     }
 
     public int getTaille() {
@@ -32,5 +34,13 @@ public class GrilleResponseDto {
     }
     public void setJoueurs(List<JoueurResponseDto> joueurs) {
         this.joueurs = joueurs;
+    }
+
+    public List<FormResponseDto> getForms() {
+        return forms;
+    }
+
+    public void setForms(List<FormResponseDto> forms) {
+        this.forms = forms;
     }
 }

@@ -95,7 +95,7 @@ function Lobby(){
     }
 
     const handleStartGame = () => {
-        if((joueurs.length >= 3 && taille == 10) || (joueurs.length >= 6 && taille == 20)){
+        if((joueurs.length === 2 && taille === 3) ||(joueurs.length >= 3 && taille === 10) || (joueurs.length >= 6 && taille === 20)){
             setLoading(true);
             setTimeout(() => {
                 navigate("/jeu", {state : {grilleId: grilleId}})

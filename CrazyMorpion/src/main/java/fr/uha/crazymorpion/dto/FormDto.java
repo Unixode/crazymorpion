@@ -27,43 +27,33 @@ public class FormDto {
         this.couleur = couleur;
     }
 
-    public double getRayon() {
-        return rayon;
-    }
+    public double getRayon() { return rayon != null ? rayon : 1.0; }
 
-    public void setRayon(double rayon) {
+    public void setRayon(Double rayon) {
         this.rayon = rayon;
     }
 
-    public double getBase() {
-        return base;
-    }
+    public double getBase() { return base != null ? base : 1.0; }
 
-    public void setBase(double base) {
+    public void setBase(Double base) {
         this.base = base;
     }
 
-    public double getLongueur() {
-        return longueur;
-    }
+    public double getLongueur() { return longueur != null ? longueur : 1.0; }
 
-    public void setLongueur(double longueur) {
+    public void setLongueur(Double longueur) {
         this.longueur = longueur;
     }
 
-    public double getCote() {
-        return cote;
-    }
+    public double getCote() { return cote != null ? cote : 1.0; }
 
-    public void setCote(double cote) {
+    public void setCote(Double cote) {
         this.cote = cote;
     }
 
-    public double getLargeur() {
-        return largeur;
-    }
+    public double getLargeur() { return largeur != null ? largeur : 1.0; }
 
-    public void setLargeur(double largeur) {
+    public void setLargeur(Double largeur) {
         this.largeur = largeur;
     }
 

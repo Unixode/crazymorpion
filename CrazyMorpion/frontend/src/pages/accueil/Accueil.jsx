@@ -127,6 +127,7 @@ function Accueil(){
                         <label htmlFor="TailleGrille">Dimension de l'arène</label>
                         <select onChange={(e) => setFormData({...formData, TailleGrille: Number(e.target.value)})}>
                             <option value="">--Taille de la grille--</option>
+                            <option value={3}>3x3</option>
                             <option value={10}>10x10</option>
                             <option value={20}>20x20</option>
                         </select>

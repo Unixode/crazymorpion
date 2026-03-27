@@ -1,9 +1,6 @@
 package fr.uha.crazymorpion.service;
 
-import fr.uha.crazymorpion.dto.FormDto;
-import fr.uha.crazymorpion.dto.GrilleDto;
-import fr.uha.crazymorpion.dto.GrilleResponseDto;
-import fr.uha.crazymorpion.dto.JoueurResponseDto;
+import fr.uha.crazymorpion.dto.*;
 import fr.uha.crazymorpion.forms.Form;
 import fr.uha.crazymorpion.forms.Grille;
 import fr.uha.crazymorpion.forms.Joueur;
@@ -36,17 +33,21 @@ public class GrilleService {
     public GrilleResponseDto getGrilleById(Long id){
         Grille grille = findGrilleById(id);
         List<JoueurResponseDto> joueurs = new ArrayList<>();
+        List<FormResponseDto> forms = new ArrayList<>();
         for (Joueur j : grille.getJoueurs()) {
             joueurs.add(new JoueurResponseDto(j.getId(), j.getNom(), j.getCouleur(), j.getTypeForm()));
         }
-        return new GrilleResponseDto(grille.getTaille(), grille.getId(), joueurs);
+        for (Form f : grille.getFormes()){
+            forms.add(new FormResponseDto(f.getNom(), f.getCouleur(), f.getLigne(), f.getColonne()));
+        }
+        return new GrilleResponseDto(grille.getTaille(), grille.getId(), joueurs, forms);
     }
 
     public List<GrilleResponseDto> getAllGrilles(){
         ArrayList<GrilleResponseDto> data = new ArrayList<>();
         List<Grille> grilles = grilleRepository.findAll();
         for (Grille grille : grilles) {
-            data.add(new GrilleResponseDto(grille.getTaille(), grille.getId(), new ArrayList<>()));
+            data.add(new GrilleResponseDto(grille.getTaille(), grille.getId(), new ArrayList<>(), new ArrayList<>()));
         }
         return data;
     }
@@ -56,7 +57,7 @@ public class GrilleService {
         Grille grille = new Grille(taille);
         grille.setTaille(taille);
 
-        if(taille == 10 || taille == 20){
+        if(taille == 3 ||taille == 10 || taille == 20){
             grilleRepository.save(grille);
             return grille;
         }
@@ -81,7 +82,12 @@ public class GrilleService {
         Grille grille = findGrilleById(grilleID);
         List<Form> formes = grille.getFormes();
         int taille = grille.getTaille();
-        int alignement = taille == 10 ? 5 : 10;
+        int alignement = switch(taille){
+            case 3 ->3;
+            case 10 ->5;
+            case 20 ->10;
+            default -> throw new IllegalArgumentException("Taille non supporté");
+        };
 
         String[][] plateau = new String[taille][taille];
         for (Form f :  formes) {
@@ -89,14 +95,14 @@ public class GrilleService {
         }
         //verif des lignes
         for(int ligne =0; ligne < taille; ligne++){
-            for(int colonne=0; colonne < taille-alignement; colonne++){
+            for(int colonne=0; colonne <= taille-alignement; colonne++){
                 String couleur = plateau[ligne][colonne];
                 if(couleur == null){
                     continue;
                 }
                 int count = 0;
                 for (int i = 0; i < alignement; i++) {
-                    if (plateau[ligne][colonne+i].equals(couleur)){
+                    if (couleur.equals(plateau[ligne][colonne+i])){
                         count += 1;
                     }
                 }
@@ -108,14 +114,14 @@ public class GrilleService {
         }
         //verif des colonnes
         for (int colonne = 0; colonne < taille; colonne++) {
-            for (int ligne = 0; ligne < taille-alignement; ligne++) {
+            for (int ligne = 0; ligne <= taille-alignement; ligne++) {
                 String couleur = plateau[ligne][colonne];
                 if(couleur == null){
                     continue;
                 }
                 int count = 0;
                 for (int i = 0; i < alignement; i++) {
-                    if (plateau[ligne+i][colonne].equals(couleur)){
+                    if (couleur.equals(plateau[ligne+i][colonne])){
                         count += 1;
                     }
                 }
@@ -131,7 +137,7 @@ public class GrilleService {
                 if(couleur == null) continue;
                 int count = 0;
                 for (int i = 0; i < alignement; i++) {
-                    if(plateau[ligne+i][colonne+i].equals(couleur)){
+                    if (couleur.equals(plateau[ligne+i][colonne+i])){
                         count += 1;
                     }
                 }
@@ -147,7 +153,7 @@ public class GrilleService {
                 if(couleur == null) continue;
                 int count = 0;
                 for (int i = 0; i < alignement; i++) {
-                    if (plateau[ligne+i][colonne-i].equals(couleur)){
+                    if (couleur.equals(plateau[ligne+i][colonne-i])){
                         count += 1;
                     }
                 }

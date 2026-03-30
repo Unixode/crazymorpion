@@ -1,45 +1,26 @@
 import "./Jeu.css"
 import { useLocation, useNavigate } from "react-router-dom";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import Swal from "sweetalert2";
 import FormeDisplay from "../../components/svg/FormeDisplay";
 const API = process.env.REACT_APP_API_URL;
 
 function Jeu(){
 
-    const [joueurs, setJoueurs] = useState([]);
-    const [taille, setTaille] = useState(0)
+    const location = useLocation();
+    const { grilleId, taille, joueurs } = location.state;
+    
     const [formes, setFormes] = useState([])
     const [joueurActuels, setJoueurActuels] = useState(0)
+    const [aireTotal, setAireTotal] = useState(0);
+    const [perimeter, setPerimeter] = useState(0);
     const navigate = useNavigate();
-
-    const location = useLocation();
-    const { grilleId } = location.state;
-
-    useEffect(()=>{
-        fetchGrilles();
-    }, [])
-
-    const fetchGrilles = async () => {
-        try {
-            const response = await fetch(`${API}/api/grilles/${grilleId}`);
-            const data = await response.json();
-            setTaille(data.taille);
-            setJoueurs(data.joueurs)
-            setFormes(data.forms)
-        }catch(err){
-            Swal.fire({
-                icon: 'error',
-                title: 'Oops...',
-                text: 'Une erreur est survenue avec le serveur',
-            })
-        }
-    }
 
     const handleClick = async (ligne, colonne) => {
         const caseOccupee = formes.find(f => f.ligne === ligne && f.colonne === colonne);
         if(caseOccupee) return;
         const joueur = joueurs[joueurActuels]
+        let lastData = null;
 
         try{
             const response = await fetch(`${API}/api/grilles/${grilleId}/forme`, {
@@ -47,14 +28,18 @@ function Jeu(){
                 headers: {"Content-Type": "application/json"},
                 body: JSON.stringify({type : joueur.typeForm, couleur: joueur.couleur, ligne: ligne, colonne: colonne}),
             });
-            const data = await response.json();
+            lastData = await response.json();
             if(response.ok){
                 if(joueurActuels +1 >= joueurs.length){
                     setJoueurActuels(0);
-                    setFormes(data.forms)
+                    setFormes(lastData.forms)
+                    setAireTotal(lastData.aireTotal);
+                    setPerimeter(lastData.perimetreTotal);
                 }else{
                     setJoueurActuels(joueurActuels +1)
-                    setFormes(data.forms)
+                    setFormes(lastData.forms)
+                    setAireTotal(lastData.aireTotal);
+                    setPerimeter(lastData.perimetreTotal);
                 }
 
             }
@@ -73,10 +58,10 @@ function Jeu(){
             const resultat = await r.text();
             if(r.ok){
                 if (resultat === "egalite"){
-                    navigate("/resultats", { state: { joueurGagnant: "Egalité" } });
+                    navigate("/resultats", { state: { joueurGagnant: "Egalité", aireTotal: lastData.aireTotal, perimeter: lastData.perimetreTotal } });
                 }else if(resultat){
                     const gagnant = joueurs.find(j => j.couleur === resultat);
-                    navigate("/resultats", { state: { joueurGagnant: gagnant.nom } })
+                    navigate("/resultats", { state: { joueurGagnant: gagnant.nom, aireTotal: lastData.aireTotal, perimeter: lastData.perimetreTotal } });
                 }
             }
         }catch(err){

@@ -26,20 +26,20 @@ public class FormService {
     }
 
     public Form addForm(FormDto data) {
-        Form form = createForm(data);
+        Form form = createForm(data, 1);
         formRepository.save(form);
         return form;
     }
 
-    public Form createForm(FormDto data) {
+    public Form createForm(FormDto data, int taille) {
         String type = data.getType();
         String couleur = data.getCouleur();
 
         Form form = switch (type) {
-            case "Cercle" -> new Cercle(data.getRayon(),  couleur);
-            case "Triangle" -> new Triangle(data.getBase(),  couleur);
-            case "Rectangle" -> new Rectangle(data.getLongueur(), data.getLargeur(), couleur);
-            case "Carré" -> new Carre(data.getCote(), couleur);
+            case "Cercle" -> new Cercle(taille/2.0,  couleur);
+            case "Triangle" -> new Triangle(taille,  couleur);
+            case "Rectangle" -> new Rectangle(taille, taille/2, couleur);
+            case "Carré" -> new Carre(taille, couleur);
             default -> throw new IllegalArgumentException("Le type n'est pas valide : " + type);
         };
         form.setLigne(data.getLigne());

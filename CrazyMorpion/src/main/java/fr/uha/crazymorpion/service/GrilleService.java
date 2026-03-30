@@ -40,14 +40,14 @@ public class GrilleService {
         for (Form f : grille.getFormes()){
             forms.add(new FormResponseDto(f.getNom(), f.getCouleur(), f.getLigne(), f.getColonne()));
         }
-        return new GrilleResponseDto(grille.getTaille(), grille.getId(), joueurs, forms);
+        return new GrilleResponseDto(grille.getTaille(), grille.getId(), joueurs, forms, grille.getAireTotal(),  grille.getPerimetreTotal());
     }
 
     public List<GrilleResponseDto> getAllGrilles(){
         ArrayList<GrilleResponseDto> data = new ArrayList<>();
         List<Grille> grilles = grilleRepository.findAll();
         for (Grille grille : grilles) {
-            data.add(new GrilleResponseDto(grille.getTaille(), grille.getId(), new ArrayList<>(), new ArrayList<>()));
+            data.add(new GrilleResponseDto(grille.getTaille(), grille.getId(), new ArrayList<>(), new ArrayList<>(), grille.getAireTotal(), grille.getPerimetreTotal()));
         }
         return data;
     }
@@ -66,7 +66,7 @@ public class GrilleService {
 
     public GrilleResponseDto addFormGrille(Long id, FormDto data){
         Grille grille = findGrilleById(id);
-        Form form = formService.createForm(data);
+        Form form = formService.createForm(data, grille.getTaille());
         grille.getFormes().add(form);
         grilleRepository.save(grille);
         return getGrilleById(id);

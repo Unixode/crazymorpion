@@ -23,9 +23,8 @@ function Accueil(){
                 icon: "error",
                 title: "Champs manquant",
                 text: "Oops...un champs est manquant",
-                showCancelButton: true,
+                showCancelButton: false,
             })
-            console.log(formData)
             return;
         }
         setLoading(true);
@@ -42,7 +41,7 @@ function Accueil(){
                 headers: {'content-type': 'application/json'},
                 body: JSON.stringify({nom: formData.Nom, typeForm: formData.TypeForm, couleur: formData.Couleur}),
             })
-
+            const joueurData = await createJoueur.json();
             if(grilleResponse.ok && createJoueur.ok){
                 Swal.fire({
                     icon: "success",
@@ -51,7 +50,7 @@ function Accueil(){
                     timer: 2000,
                 })
                 setTimeout(() => {
-                    navigate("/lobby", { state : {grilleId: grille.id} });
+                    navigate("/lobby", { state : {grilleId: grille.id, taille: grille.taille, joueurs: [joueurData]}});
                 }, 1500);
             }else {
                 Swal.fire({

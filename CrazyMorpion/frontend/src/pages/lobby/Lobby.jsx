@@ -1,6 +1,6 @@
 import "./Lobby.css"
 import { useLocation, useNavigate } from "react-router-dom";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import Swal from "sweetalert2"
 const API_URL = process.env.REACT_APP_API_URL
 
@@ -8,29 +8,16 @@ const API_URL = process.env.REACT_APP_API_URL
 function Lobby(){
 
     const location = useLocation();
-    const { grilleId } = location.state;
+    const { grilleId, taille: tailleInitiale, joueurs: joueursInitial } = location.state;
 
     const [joueurData, setJoueurData] = useState({
         couleur: "",
         forme: "",
         nom:"",
     });
-    const [joueurs, setJoueurs] = useState([]);
-    const [taille, setTaille] = useState(0);
-
-    useEffect(() => {
-        fetchGrille()
-    }, [])
-
+    const [joueurs, setJoueurs] = useState(joueursInitial);
     const [loading, setLoading] = useState(false);
     const navigate = useNavigate();
-
-    const fetchGrille = async () => {
-        const response = await fetch(`${API_URL}/api/grilles/${grilleId}`)
-        const data = await response.json();
-        setJoueurs(data.joueurs);
-        setTaille(data.taille);
-    }
 
     const handleSubmit = async (e) => {
         e.preventDefault();
@@ -95,11 +82,44 @@ function Lobby(){
     }
 
     const handleStartGame = () => {
-        if((joueurs.length === 2 && taille === 3) ||(joueurs.length >= 3 && taille === 10) || (joueurs.length >= 6 && taille === 20)){
+        if((joueurs.length === 2 && tailleInitiale === 3) ||(joueurs.length >= 3 && tailleInitiale === 10) || (joueurs.length >= 6 && tailleInitiale === 20)){
             setLoading(true);
             setTimeout(() => {
-                navigate("/jeu", {state : {grilleId: grilleId}})
+                navigate("/jeu", {state : {grilleId: grilleId, joueurs: joueurs, taille: tailleInitiale}})
             }, 2000)
+        }
+    }
+
+    const handleDeleteJoueur = async (id) => {
+        if(!id){
+            Swal.fire({
+                icon: "warning",
+                Text: "Une erreur est survenue lors de la suppression !",
+                showConfirmButton: false,
+                timer: 1000,
+            })
+        }
+        try{
+            const response = await fetch(`${API_URL}/api/joueurs/${id}`, {
+                method: "DELETE",
+            })
+            if (response.ok) {
+                Swal.fire({
+                    icon: "success",
+                    showConfirmButton: false,
+                    timer: 1000,
+                })
+                setJoueurs(joueurs.filter(j => j.id !== id))
+            }
+        }catch (err){
+            console.log(err);
+            Swal.fire({
+                icon: "error",
+                title: "Oops...",
+                text: "Erreur est survenue lors de la suppression avec le serveur !",
+                showConfirmButton: false,
+                timer: 1000,
+            })
         }
     }
 
@@ -166,6 +186,7 @@ function Lobby(){
                         <p>{joueur.nom }</p>
                         <p>{joueur.couleur}</p>
                         <p>{joueur.typeForm}</p>
+                        <button onClick={() => handleDeleteJoueur(joueur.id)} className="delete-button">Supprimer</button>
                     </div>
                 ))}
             </div>

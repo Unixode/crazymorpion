@@ -5,14 +5,18 @@ import java.util.List;
 public class GrilleResponseDto {
     private int taille;
     private Long index;
+    private double aireTotal;
+    private double perimetreTotal;
     List<JoueurResponseDto> joueurs;
     List<FormResponseDto> forms;
 
-    public GrilleResponseDto(int taille, Long index, List<JoueurResponseDto> joueurs,  List<FormResponseDto> forms) {
+    public GrilleResponseDto(int taille, Long index, List<JoueurResponseDto> joueurs,  List<FormResponseDto> forms,  double aireTotal, double perimetreTotal) {
         this.taille = taille;
         this.index = index;
         this.joueurs = joueurs;
         this.forms = forms;
+        this.aireTotal = aireTotal;
+        this.perimetreTotal = perimetreTotal;
     }
 
     public int getTaille() {
@@ -42,5 +46,18 @@ public class GrilleResponseDto {
 
     public void setForms(List<FormResponseDto> forms) {
         this.forms = forms;
+    }
+
+    public double getAireTotal() {
+        return aireTotal;
+    }
+    public void setAireTotal(double aireTotal) {
+        this.aireTotal = aireTotal;
+    }
+    public double getPerimetreTotal() {
+        return perimetreTotal;
+    }
+    public void setPerimetreTotal(double perimetreTotal) {
+        this.perimetreTotal = perimetreTotal;
     }
 }

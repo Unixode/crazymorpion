@@ -22,7 +22,7 @@ function Lobby(){
     const handleSubmit = async (e) => {
         e.preventDefault();
 
-        if (!joueurData) {
+        if (!joueurData.nom || !joueurData.couleur || !joueurData.forme) {
             Swal.fire({
                 icon: "warning",
                 title: "Champs manquant",

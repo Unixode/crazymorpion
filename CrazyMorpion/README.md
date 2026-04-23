@@ -82,4 +82,4 @@ Pour le fil rouge :
 Pour lancer le front, il faut être dans le dossier nommé `frontend` et faire `npm start` dans la console.
 Pour le lancer le back, il faut lancer `CrazyMorpionApplication.java` avec l'ide sinon `./mvnw spring-boot:run` à la racine du projet
 
-Pour connecter le front à une api, il suffira de modifier le `.env` et plus précisément cette ligne → `REACT_APP_API_URL=http://ip_api_serveur:port_backend` 
+Pour connecter le front à une api, il suffira de modifier le `.env` situé dans le dossier `frontend et plus précisément cette ligne → `REACT_APP_API_URL=http://ip_api_serveur:port_backend` 

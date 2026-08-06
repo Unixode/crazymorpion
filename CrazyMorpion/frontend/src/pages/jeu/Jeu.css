@@ -1,0 +1,20 @@
+.grille {
+    display: grid;
+    gap: 2px;
+    margin: 2rem auto;
+    width: fit-content;
+}
+
+.case {
+    width: 55px;
+    height: 55px;
+    border: 1px solid rgba(0, 255, 204, 0.3);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.case:hover {
+    background-color: rgba(0, 255, 204, 0.1) !important;
+}
